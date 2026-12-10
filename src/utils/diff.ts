@@ -1,4 +1,4 @@
-import { difference, find, intersection, keyBy } from 'lodash-es';
+import { difference, find, intersection, keyBy } from 'lodash';
 
 type FunctionKey = (obj: any) => any;
 
@@ -124,7 +124,6 @@ const compareObject = (oldObj: any, newObj: any, path: any, embeddedObjKeys: any
   const addedKeys = difference(newObjKeys, oldObjKeys);
   for (k of addedKeys) {
     newPath = path.concat([k]);
-    // newKeyPath = skipPath ? keyPath : keyPath.concat([k]);
     changes.push({
       type: Operation.ADD,
       key: getKey(newPath),
@@ -135,7 +134,6 @@ const compareObject = (oldObj: any, newObj: any, path: any, embeddedObjKeys: any
   const deletedKeys = difference(oldObjKeys, newObjKeys);
   for (k of deletedKeys) {
     newPath = path.concat([k]);
-    // newKeyPath = skipPath ? keyPath : keyPath.concat([k]);
     changes.push({
       type: Operation.REMOVE,
       key: getKey(newPath),
@@ -353,22 +351,14 @@ export const revertChangeset = (obj: any, changeset: Changeset) => {
   return obj;
 };
 
-export const Operation = {
-  REMOVE: 'REMOVE',
-  ADD: 'ADD',
-  UPDATE: 'UPDATE'
-} as const;
-
-type OperationValue = (typeof Operation)[keyof typeof Operation];
-
-// export enum Operation {
-//   REMOVE = 'REMOVE',
-//   ADD = 'ADD',
-//   UPDATE = 'UPDATE'
-// }
+export enum Operation {
+  REMOVE = 'REMOVE',
+  ADD = 'ADD',
+  UPDATE = 'UPDATE'
+}
 
 export interface IChange {
-  type: OperationValue;
+  type: Operation;
   key: string;
   embeddedKey?: string | FunctionKey;
   value?: any | any[];
@@ -378,7 +368,7 @@ export interface IChange {
 export type Changeset = IChange[];
 
 export interface IFlatChange {
-  type: OperationValue;
+  type: Operation;
   key: string;
   path: string;
   valueType: string | null;

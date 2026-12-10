@@ -95,4 +95,4 @@ the suite on a machine without the toolchain.
 
 [MIT](./LICENSE)
 
-[@greymass-eosio](./src/eos/@greymass-eosio/LICENSE)
+Customized and maintained by Metallicus, based on work by @greymass-eosio

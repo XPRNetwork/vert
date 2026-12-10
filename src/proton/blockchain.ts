@@ -2,7 +2,7 @@ import { Name, Transaction, TimePoint, TimePointSec, type NameType, Checksum256 
 import * as fs from "fs";
 import fetch from "cross-fetch"
 import { diff, flattenChangeset, Operation } from '../utils/diff'
-import { set } from 'lodash-es'
+import { set } from 'lodash'
 import { Table, TableStore } from "./table";
 import { Account, type AccountArgs } from "./account";
 import { SecondaryKeyConverter, VmContext } from "./vm";

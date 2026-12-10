@@ -14,7 +14,7 @@ The focus of VeRT is on the better compatibility than the performance, so it can
 ## Requirement
 
 - WebAssembly binary with the exported memory, built with either [AntelopeIO CDT](https://github.com/AntelopeIO/cdt) v4.1.0 or higher, or [blanc](https://github.com/haderech/blanc) v0.9.2 or higher
-- JavaScript runtime with WebAssembly BigInt support (nodejs v16 or higher)
+- JavaScript runtime with WebAssembly BigInt support (nodejs v20 or higher)
 
 ## Contract toolchains
 
